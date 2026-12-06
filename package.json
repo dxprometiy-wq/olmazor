@@ -1,0 +1,28 @@
+{
+  "name": "nano-burger",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NANO BURGER - premium food delivery platform (Uzbekistan)",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node src/seed.js",
+    "test:e2e": "node tests/e2e.js"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.6",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "multer": "^2.0.0",
+    "pg": "^8.11.5",
+    "socket.io": "^4.7.5",
+    "web-push": "^3.6.7"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.7.5"
+  }
+}
