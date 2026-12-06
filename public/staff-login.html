@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08271C">
+  <title>Xodimlar kirishi — NANO BURGER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .staff-wrap { min-height: 100vh; display: grid; grid-template-columns: 1.1fr 1fr; }
+    .staff-visual {
+      position: relative; overflow: hidden; background: var(--forest); color: var(--ivory);
+      display: flex; flex-direction: column; justify-content: space-between; padding: 46px;
+    }
+    .staff-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .42; }
+    .staff-visual::after { content:''; position:absolute; inset:0; background: linear-gradient(160deg, rgba(8,39,28,.85), rgba(8,39,28,.95)); }
+    .staff-visual > * { position: relative; z-index: 2; }
+    .staff-visual h2 { color: var(--ivory); font-size: clamp(32px, 4vw, 48px); max-width: 420px; }
+    .staff-visual p { color: rgba(255,253,247,.65); margin-top: 14px; max-width: 380px; }
+    .staff-roles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+    .staff-roles span { border: 1px solid rgba(255,253,247,.25); border-radius: 999px; padding: 7px 14px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+    .staff-form-wrap { display: flex; align-items: center; justify-content: center; padding: 40px 24px; }
+    .staff-form { width: min(380px, 100%); }
+    .staff-form h1 { font-size: 38px; }
+    .staff-form p.sub { color: var(--muted); margin: 10px 0 28px; font-size: 13.5px; }
+    .staff-form .btn { margin-top: 8px; }
+    .staff-back { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); margin-top: 26px; }
+    @media (max-width: 900px) {
+      .staff-wrap { grid-template-columns: 1fr; }
+      .staff-visual { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="staff-wrap">
+    <aside class="staff-visual">
+      <div class="logo logo-light" style="display:inline-flex"><span>NANO BURGER</span><small>OPERATIONS</small></div>
+      <div>
+        <p class="eyebrow" style="color:var(--sage)">Ichki tizim</p>
+        <h2>Oshxona, kuryer va boshqaruv bir platformada.</h2>
+        <p>Buyurtmalar, kuryer dispetcherligi, ombor va moliya — barchasi real vaqtda.</p>
+        <div class="staff-roles">
+          <span>Administrator</span><span>Menejer</span><span>Oshpaz</span><span>Kuryer</span>
+        </div>
+      </div>
+      <span style="font-size:11px;color:rgba(255,253,247,.4)">© NANO BURGER · Tashkent</span>
+    </aside>
+
+    <main class="staff-form-wrap">
+      <div class="staff-form">
+        <p class="eyebrow" id="form-eyebrow">Xodimlar</p>
+        <h1 id="form-title">Tizimga kirish</h1>
+        <p class="sub" id="form-sub">Administrator tomonidan berilgan login va parol bilan kiring.</p>
+
+        <form id="login-form">
+          <label class="field"><span>Email yoki telefon</span>
+            <input name="identifier" required autocomplete="username" placeholder="admin@nanoburger.uz">
+          </label>
+          <label class="field"><span>Parol</span>
+            <input name="password" type="password" required autocomplete="current-password" placeholder="••••••••">
+          </label>
+          <button class="btn btn-dark btn-block" type="submit" id="login-submit">Kirish</button>
+        </form>
+
+        <form id="setup-form" hidden>
+          <label class="field"><span>To‘liq ism</span><input name="full_name" required placeholder="Ism Familiya"></label>
+          <label class="field"><span>Email</span><input name="email" type="email" required placeholder="admin@nanoburger.uz"></label>
+          <label class="field"><span>Parol (kamida 8 belgi)</span><input name="password" type="password" minlength="8" required></label>
+          <button class="btn btn-primary btn-block" type="submit">Bosh administrator yaratish</button>
+        </form>
+
+        <a class="staff-back" href="/index.html">← Saytga qaytish</a>
+      </div>
+    </main>
+  </div>
+
+  <script>window.NB_HEADER = false; window.NB_MOBILE_TABS = false;</script>
+  <script src="/shared.js"></script>
+  <script src="/staff-login.js"></script>
+</body>
+</html>

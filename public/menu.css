@@ -1,0 +1,25 @@
+/* NANO BURGER - menu page */
+
+.menu-toolbar .cat-strip { padding-bottom: 4px; }
+
+.menu-toolbar .cat-chip {
+  padding: 9px 16px 9px 10px;
+  font-size: 12.5px;
+}
+
+.menu-toolbar .cat-chip .cat-icon {
+  width: 30px;
+  height: 30px;
+}
+
+.menu-toolbar .cat-chip small { display: none; }
+
+#menu-grid { min-height: 320px; }
+
+.menu-empty { background: var(--ivory); border-radius: 24px; }
+
+/* keep the sticky toolbar flush under the header on small screens */
+@media (max-width: 900px) {
+  .menu-toolbar { top: 67px; padding-top: 10px; }
+  .menu-toolbar .cat-strip { padding-bottom: 2px; }
+}

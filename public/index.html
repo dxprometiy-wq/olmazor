@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08271C">
+  <title>NANO BURGER — Toshkentdagi premium burger oshxonasi</title>
+  <meta name="description" content="NANO BURGER — yangi mahsulotlar, tez yetkazish va premium ta'm. Burger, pitsa, lavash, tovuq va kombo to‘plamlar.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <!-- HERO ----------------------------------------------------------------->
+    <section class="hero">
+      <div class="hero-media">
+        <img src="/assets/images/hero.jpg" alt="NANO BURGER signature burger" fetchpriority="high">
+      </div>
+      <div class="hero-content">
+        <p class="eyebrow" data-i18n="hero.eyebrow">Toshkentdagi premium burger oshxonasi</p>
+        <h1 data-i18n="hero.title">Har bir luqma — alohida lazzat</h1>
+        <p data-i18n="hero.text">Yangi mahsulotlar, aniq retsept va 30 daqiqada issiq yetkazib berish. NANO BURGER — har kuni yangi ta'm.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/menu.html" data-i18n="hero.cta">Menyuni ko‘rish</a>
+          <a class="btn btn-ghost" href="#promos" data-i18n="hero.secondary">Aksiyalar</a>
+        </div>
+        <div class="hero-meta" id="hero-meta"></div>
+      </div>
+    </section>
+
+    <!-- CATEGORIES ----------------------------------------------------------->
+    <section class="section section-tight" id="categories">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-i18n="categories.eyebrow">Tanlang</p>
+          <h2 data-i18n="categories.title">Kategoriyalar</h2>
+        </div>
+        <a class="link-more" href="/menu.html">
+          <span data-i18n="nav.allMenu">Butun menyu</span>
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="cat-strip" id="category-strip" aria-label="Kategoriyalar"></div>
+    </section>
+
+    <!-- POPULAR -------------------------------------------------------------->
+    <section class="section section-tight" id="popular">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-i18n="popular.eyebrow">Eng ko‘p buyurtma</p>
+          <h2 data-i18n="popular.title">Ommabop taomlar</h2>
+        </div>
+        <a class="link-more" href="/menu.html">
+          <span data-i18n="popular.all">Barchasi</span>
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="product-grid" id="popular-grid">
+        <div class="skeleton" style="height:360px"></div>
+        <div class="skeleton" style="height:360px"></div>
+        <div class="skeleton" style="height:360px"></div>
+        <div class="skeleton" style="height:360px"></div>
+      </div>
+    </section>
+
+    <!-- PROMOTIONS ----------------------------------------------------------->
+    <section class="section" id="promos">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-i18n="promos.eyebrow">Tejamkor tanlov</p>
+          <h2 data-i18n="promos.title">Aksiyalar va to‘plamlar</h2>
+        </div>
+      </div>
+      <div class="promo-grid">
+        <a class="promo-card large" href="/menu.html?category=combos">
+          <img src="/assets/images/promo-combo.jpg" alt="Kombo to‘plamlar" loading="lazy">
+          <div class="promo-content">
+            <h3 data-i18n="promo.combo.title">Kombo to‘plamlar</h3>
+            <p data-i18n="promo.combo.text">Burger, fri va ichimlik — birgalikda 25% arzon.</p>
+            <span class="promo-link">
+              <span data-i18n="nav.order">Buyurtma berish</span>
+              <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+            </span>
+          </div>
+        </a>
+        <a class="promo-card" href="/menu.html?category=pizza">
+          <img src="/assets/images/promo-pizza.jpg" alt="Pitsa kechasi" loading="lazy">
+          <div class="promo-content">
+            <h3 data-i18n="promo.pizza.title">Pitsa kechasi</h3>
+            <p data-i18n="promo.pizza.text">Ikkinchi pitsa sovg‘a. Har kuni 18:00 dan keyin.</p>
+          </div>
+        </a>
+        <a class="promo-card" href="/menu.html?category=chicken">
+          <img src="/assets/images/promo-chicken.jpg" alt="Tovuq bayrami" loading="lazy">
+          <div class="promo-content">
+            <h3 data-i18n="promo.chicken.title">Tovuq bayrami</h3>
+            <p data-i18n="promo.chicken.text">8 dona xrustyashiy tovuq + 2 sous.</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- OFFERS --------------------------------------------------------------->
+    <section class="section section-tight" id="offers">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-i18n="offers.eyebrow">Faqat shu hafta</p>
+          <h2 data-i18n="offers.title">Maxsus takliflar</h2>
+        </div>
+        <a class="link-more" href="/menu.html?discounted=true">
+          <span data-i18n="popular.all">Barchasi</span>
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="product-grid" id="offers-grid"></div>
+    </section>
+
+    <!-- GALLERY -------------------------------------------------------------->
+    <section class="section" id="gallery">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-i18n="gallery.eyebrow">Atmosfera</p>
+          <h2 data-i18n="gallery.title">Bizning oshxona</h2>
+        </div>
+      </div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </section>
+
+    <!-- ABOUT ---------------------------------------------------------------->
+    <section class="section" id="about">
+      <div class="about-grid">
+        <div class="about-media">
+          <img src="/assets/images/interior.jpg" alt="NANO BURGER restorani" loading="lazy">
+        </div>
+        <div class="about-copy">
+          <p class="eyebrow" data-i18n="about.eyebrow">Bizning hikoya</p>
+          <h2 data-i18n="about.title">NANO BURGER haqida</h2>
+          <p data-i18n="about.text">Biz 2019-yildan Toshkentda ishlaymiz. Har bir burger 150 gramm yangi mol go‘shtidan, har bir pitsa qo‘lda yoyilgan xamirdan tayyorlanadi. Oshxonamiz ochiq — tayyorlash jarayonini ko‘rishingiz mumkin.</p>
+          <div class="about-stats" id="about-stats"></div>
+          <div class="hours-badge">
+            <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.2V12l3.2 2"/></svg>
+            <span data-i18n="about.hours">Har kuni 10:00 — 23:00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFITS ------------------------------------------------------------->
+    <section class="section section-tight" id="benefits">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-i18n="benefits.eyebrow">Xizmat afzalliklari</p>
+          <h2 data-i18n="benefits.title">Nega NANO BURGER?</h2>
+        </div>
+      </div>
+      <div class="benefit-grid" id="benefit-grid"></div>
+    </section>
+
+    <!-- REVIEWS -------------------------------------------------------------->
+    <section class="section" id="reviews">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-i18n="reviews.eyebrow">Baho va sharhlar</p>
+          <h2 data-i18n="reviews.title">Mijozlar fikri</h2>
+        </div>
+        <div id="review-summary" class="muted"></div>
+      </div>
+      <div class="review-grid" id="review-grid"></div>
+    </section>
+
+    <!-- CONTACT -------------------------------------------------------------->
+    <section class="section" id="contact">
+      <div class="contact-grid">
+        <div class="contact-card">
+          <p class="eyebrow" style="color:var(--sage)" data-i18n="contact.eyebrow">Kontakt</p>
+          <h2 data-i18n="contact.title">Biz bilan bog‘laning</h2>
+          <p data-i18n="footer.about">NANO BURGER — Toshkentdagi premium burger oshxonasi. Yangi mahsulot, tez yetkazish va samimiy xizmat.</p>
+          <div class="contact-list" id="contact-list"></div>
+        </div>
+        <div class="contact-map">
+          <div id="contact-map"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/shared.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

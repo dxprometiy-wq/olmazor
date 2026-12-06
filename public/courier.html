@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#08271C">
+  <title>Kuryer — NANO BURGER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/tracking.css">
+  <link rel="stylesheet" href="/courier.css">
+</head>
+<body class="courier-body">
+  <header class="courier-topbar">
+    <div class="courier-brand">
+      <span class="courier-logo">NANO BURGER</span>
+      <small>KURYER</small>
+    </div>
+    <div class="courier-status">
+      <span class="status-dot" id="status-dot"></span>
+      <span id="status-text">Offline</span>
+    </div>
+    <button class="bell-btn" id="bell-btn" type="button" aria-label="Notifications">
+      <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6.5 16v-5a5.5 5.5 0 1 1 11 0v5l1.8 2H4.7l1.8-2Z"/><path d="M10 20h4"/></svg>
+      <span class="bell-count" id="bell-count" hidden>0</span>
+    </button>
+  </header>
+
+  <main class="courier-main" id="courier-main">
+    <div class="courier-loading"><span class="spinner"></span></div>
+  </main>
+
+  <nav class="courier-tabbar">
+    <button type="button" class="active" data-view="home">
+      <svg class="icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 11 12 4l8 7v9H4v-9Z"/></svg>
+      <span>Asosiy</span>
+    </button>
+    <button type="button" data-view="active">
+      <svg class="icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 8 12 4l8 4v9l-8 4-8-4V8Z"/><path d="M4 8l8 4 8-4M12 12v9"/></svg>
+      <span>Yetkazish</span>
+    </button>
+    <button type="button" data-view="history">
+      <svg class="icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 7h12M8 12h12M8 17h12"/><circle cx="4.5" cy="7" r="0.8"/><circle cx="4.5" cy="12" r="0.8"/><circle cx="4.5" cy="17" r="0.8"/></svg>
+      <span>Tarix</span>
+    </button>
+    <button type="button" data-view="profile">
+      <svg class="icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8.2" r="3.6"/><path d="M5 20c.4-3.2 3.2-5.2 7-5.2s6.6 2 7 5.2"/></svg>
+      <span>Profil</span>
+    </button>
+  </nav>
+
+  <!-- incoming order offer -->
+  <div class="offer-overlay" id="offer-overlay" hidden>
+    <div class="offer-inner">
+      <div class="offer-head">
+        <span class="offer-live"><i></i> YANGI YETKAZIB BERISH</span>
+        <div class="offer-countdown" id="offer-countdown">00:45</div>
+      </div>
+      <h2 class="offer-number" id="offer-number">—</h2>
+      <p class="offer-sub" id="offer-sub"></p>
+
+      <div class="offer-route">
+        <div class="route-row">
+          <span class="route-dot pickup"></span>
+          <div><small>OLIB KETISH</small><strong id="offer-restaurant">—</strong><span id="offer-pickup-distance"></span></div>
+        </div>
+        <div class="route-line"></div>
+        <div class="route-row">
+          <span class="route-dot dropoff"></span>
+          <div><small>YETKAZIB BERISH</small><strong id="offer-address">—</strong><span id="offer-delivery-distance"></span></div>
+        </div>
+      </div>
+
+      <div class="offer-facts">
+        <div><small>SUMMA</small><strong id="offer-total">—</strong></div>
+        <div><small>TO‘LOV</small><strong id="offer-payment">—</strong></div>
+        <div><small>TAOMLAR</small><strong id="offer-items">—</strong></div>
+      </div>
+      <p class="offer-note" id="offer-note" hidden></p>
+
+      <div class="swipe-track" id="swipe-track">
+        <span class="swipe-hint" id="swipe-hint">QABUL QILISH UCHUN O‘NGGA SURING</span>
+        <button class="swipe-knob" id="swipe-knob" type="button" aria-label="Qabul qilish">
+          <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+
+      <div class="offer-actions">
+        <button class="offer-keyboard" type="button" id="offer-accept-btn">QABUL QILISH (Enter)</button>
+        <button class="offer-decline" type="button" id="offer-decline">RAD ETISH</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- chat -->
+  <aside class="chat-drawer" id="chat-drawer" hidden>
+    <header class="chat-head">
+      <div><strong>Mijoz bilan chat</strong><small id="chat-peer"></small></div>
+      <button class="icon-btn" type="button" id="chat-close">✕</button>
+    </header>
+    <div class="chat-messages" id="chat-messages"></div>
+    <form class="chat-input" id="chat-form">
+      <input id="chat-input" placeholder="Xabar yozing..." autocomplete="off">
+      <button class="btn btn-dark btn-sm" type="submit">Yuborish</button>
+    </form>
+  </aside>
+
+  <!-- call -->
+  <div class="call-overlay" id="call-overlay" hidden>
+    <div class="call-card">
+      <div class="call-avatar" id="call-avatar">M</div>
+      <p class="eyebrow" style="color:var(--sage)" id="call-state-label">QO‘NG‘IROQ</p>
+      <h3 id="call-name">Mijoz</h3>
+      <p class="call-timer" id="call-timer">00:00</p>
+      <p class="call-note">Qo‘ng‘iroq yozib olinmaydi</p>
+      <div class="call-actions" id="call-actions"></div>
+    </div>
+  </div>
+
+  <audio id="call-audio" autoplay></audio>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script>window.NB_HEADER = false; window.NB_MOBILE_TABS = false;</script>
+  <script src="/shared.js"></script>
+  <script src="/staff-profile.js"></script>
+  <script src="/courier.js"></script>
+</body>
+</html>

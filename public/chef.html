@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08271C">
+  <title>Oshxona — NANO BURGER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/chef.css">
+</head>
+<body class="chef-body">
+  <header class="ops-header">
+    <a class="logo" href="/chef.html"><span>NANO BURGER</span><small>OSHXONA</small></a>
+    <div class="ops-header-meta">
+      <span class="ops-live"><i></i> LIVE</span>
+      <span id="chef-clock">--:--</span>
+      <button class="btn btn-outline btn-sm" id="sound-toggle" type="button">Ovoz: yoniq</button>
+      <button class="btn btn-outline btn-sm" id="profile-btn" type="button">Profil</button>
+      <span class="ops-user" id="chef-name">—</span>
+      <button class="btn btn-dark btn-sm" id="logout" type="button">Chiqish</button>
+    </div>
+  </header>
+
+  <main class="chef-main">
+    <div class="chef-summary" id="chef-summary"></div>
+    <div class="kitchen-board" id="kitchen-board">
+      <div class="skeleton" style="height:300px"></div>
+      <div class="skeleton" style="height:300px"></div>
+      <div class="skeleton" style="height:300px"></div>
+    </div>
+  </main>
+
+  <div class="chef-toast" id="chef-toast" hidden></div>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="/shared.js"></script>
+  <script src="/staff-profile.js"></script>
+  <script src="/chef.js"></script>
+</body>
+</html>
